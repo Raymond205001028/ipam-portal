@@ -1,0 +1,47 @@
+*{box-sizing:border-box;font-family:'Inter',Arial,sans-serif}
+body{margin:0;background:#F1F5F0;color:#111}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0B3D1E;padding:20px}
+.login-card{background:white;width:100%;max-width:420px;padding:30px;border-radius:20px;text-align:center}
+.login-card img{width:90px;height:90px;object-fit:cover;background:white;border-radius:50%;border:3px solid #D4AF37;padding:3px}
+.role-row{display:flex;gap:8px;margin-bottom:10px}
+.role-btn{flex:1;padding:10px;border:1px solid #ddd;background:#f8f8f8;border-radius:10px;cursor:pointer;font-weight:600}
+.role-btn.active{background:#0B3D1E;color:white}
+.demo{background:#FFF8E1;padding:12px;border-radius:10px;font-size:12px;text-align:left;margin-top:15px;line-height:1.7}
+.layout{display:flex;min-height:100vh}
+aside{width:260px;background:#0B3D1E;color:white;padding:22px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo-area{text-align:center;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:16px}
+.logo-area img{width:80px;height:80px;object-fit:cover;background:white;border-radius:50%;border:3px solid #D4AF37;padding:3px}
+.logo-area h2{margin:8px 0 0;font-size:28px;letter-spacing:3px}
+.logo-area p{margin:2px;font-size:12px;opacity:.8}.logo-area span{font-size:10px;color:#D4AF37}
+nav{margin-top:20px;display:flex;flex-direction:column;gap:6px}
+.nav-btn{background:transparent;color:white;text-align:left;border:none;padding:12px;border-radius:10px;font-size:15px;cursor:pointer}
+.nav-btn.active,.nav-btn:hover{background:white;color:#0B3D1E;font-weight:700}
+.sidebar-foot{margin-top:auto;font-size:11px;opacity:.7;line-height:1.6}
+main{flex:1;padding:22px;max-width:950px;margin:auto;width:100%}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.topbar h1{margin:0;font-size:26px}.topbar p{margin:4px 0;color:#666;font-size:13px}
+.topbar input{padding:12px 16px;border-radius:25px;border:1px solid #ddd;width:300px;outline:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat{background:white;padding:18px;border-radius:16px;display:flex;flex-direction:column;gap:4px}.stat span{font-size:13px;color:#666}.stat b{font-size:28px}
+.stat.gold{background:#0B3D1E;color:white}.stat.gold span{color:#D4AF37}
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 4px 15px rgba(0,0,0,.05)}
+.quick{display:flex;gap:10px;flex-wrap:wrap}
+.quick button,.primary,.login-btn{background:#0B3D1E;color:white;border:none;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;width:auto}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ddd;font-size:15px}
+.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0;gap:10px}
+.avatar{width:42px;height:42px;background:#0B3D1E;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.badge{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;background:#E8F5E9;color:#0B3D1E}
+.badge.fail{background:#FDECEC;color:#C00}.badge.absent{background:#FDECEC;color:#C00}
+.hidden{display:none}.delete{color:red;background:none;border:none;cursor:pointer;font-size:18px}
+.logout{width:auto;padding:6px 12px;background:#C00;color:white;border:none;border-radius:20px;cursor:pointer;margin-top:5px}
+.slip-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:15px;z-index:99}
+.slip{background:white;width:100%;max-width:550px;padding:25px;border-radius:12px;max-height:90vh;overflow:auto}
+.slip-head{text-align:center;border-bottom:3px solid #0B3D1E;padding-bottom:12px}
+.slip-head img{width:70px;height:70px;object-fit:cover;border-radius:50%;border:2px solid #D4AF37}
+.slip-head h2{margin:5px 0 0}.slip-head p{margin:2px;font-size:12px;color:#555}
+.slip table{width:100%;border-collapse:collapse;margin:15px 0}
+.slip th,.slip td{border:1px solid #ddd;padding:8px;text-align:left;font-size:14px}
+.slip th{background:#0B3D1E;color:white}
+@media(max-width:750px){aside{display:none}.stats{grid-template-columns:repeat(2,1fr)}.topbar input{width:100%}}
+@media print{body *{visibility:hidden}.slip,.slip *{visibility:visible}.slip{position:absolute;left:0;top:0;width:100%;max-width:100%;box-shadow:none}.slip-overlay{position:absolute;background:white;padding:0}.no-print{display:none!important}}
+.slip-overlay.hidden{display:none !important}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPAM Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="login-wrap">
+<div class="login-card">
+<img src="ipam-logo.jpg">
+<h1>IPAM</h1>
+<p>University of Sierra Leone<br>Excellence • Professionalism • Innovation</p>
+<div class="role-row">
+<button class="role-btn active" onclick="setRole('Admin',this)">Admin</button>
+<button class="role-btn" onclick="setRole('Lecturer',this)">Lecturer</button>
+<button class="role-btn" onclick="setRole('Student',this)">Student</button>
+</div>
+<input id="loginID" value="admin@ipam.edu.sl" placeholder="Email or Student ID">
+<input id="loginPass" type="password" placeholder="Password">
+<p id="loginError" style="color:red;font-size:13px;display:none">Wrong ID or Password</p>
+<button class="login-btn" style="width:100%;padding:14px" onclick="doLogin()">Login →</button>
+<div class="demo"><b>Demo:</b><br>Admin: admin@ipam.edu.sl / admin123<br>Lecturer: lecturer@ipam.edu.sl / lecturer123<br>Student: IPAM/2026/001 / student123</div>
+</div>
+</div>
+<script>
+let currentRole='Admin';
+let users={'admin@ipam.edu.sl':{pass:'admin123',role:'Admin',name:'Admin'},'lecturer@ipam.edu.sl':{pass:'lecturer123',role:'Lecturer',name:'Dr. Kamara'},'IPAM/2026/001':{pass:'student123',role:'Student',name:'Student'}};
+function setRole(role,btn){currentRole=role;document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(role=='Admin')loginID.value='admin@ipam.edu.sl';if(role=='Lecturer')loginID.value='lecturer@ipam.edu.sl';if(role=='Student')loginID.value='IPAM/2026/001';}
+function doLogin(){let u=users[loginID.value.trim()];if(u&&u.pass==loginPass.value.trim()&&u.role==currentRole){localStorage.setItem('ipam_user',JSON.stringify({id:loginID.value.trim(),role:u.role,name:u.name}));window.location.href='index.html';}else{loginError.style.display='block';}}
+</script>
+</body>
+</html>

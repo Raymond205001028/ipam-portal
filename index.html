@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPAM Portal</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="layout">
+<aside>
+<div class="logo-area"><img src="ipam-logo.jpg"><h2>IPAM</h2><p>University of Sierra Leone</p><span>Excellence • Professionalism • Innovation</span></div>
+<nav>
+<button class="nav-btn active" onclick="show('dashboard',this)">🏠 Dashboard</button>
+<button class="nav-btn" onclick="show('students',this)">👨‍🎓 Students</button>
+<button class="nav-btn" onclick="show('courses',this)">📚 Courses</button>
+<button class="nav-btn" onclick="show('results',this)">📊 Results</button>
+<button class="nav-btn" onclick="show('attendance',this)">✅ Attendance</button>
+</nav>
+<div class="sidebar-foot">Tower Hill, Freetown<br>Est. 1980 | +232 79 741202<br>usl.edu.sl</div>
+</aside>
+<main>
+<header class="topbar">
+<div><h1 id="welcomeText">Welcome back 👋</h1><p>IPAM System • <span id="currentYearLabel">2026/2027</span></p><button class="logout" onclick="logout()">Logout</button></div>
+<input id="search" placeholder="🔍 Search student..." oninput="render()">
+</header>
+
+<div id="dashboard" class="page">
+<div class="card"><h3>📅 Academic Year</h3>
+<select id="yearFilter" onchange="render()">
+<option value="All">All Years - Show Everyone</option>
+<option value="2026/2027" selected>2026/2027 - Current Year</option>
+<option value="2027/2028">2027/2028 - New Year</option>
+<option value="2025/2026">2025/2026 - Old Year</option>
+</select>
+<p style="font-size:13px;color:#666">Tip: To start a new year, pick 2027/2028 here, then register new students - they will be saved under 2027/2028.</p>
+</div>
+<div class="stats">
+<div class="stat"><span>👨‍🎓 Students</span><b id="statStudents">0</b></div>
+<div class="stat"><span>📚 Registrations</span><b id="statCourses">0</b></div>
+<div class="stat"><span>📊 Results</span><b id="statResults">0</b></div>
+<div class="stat gold"><span>✅ Attendance</span><b id="statAtt">0</b></div>
+</div>
+<div class="card"><h3>Quick Actions</h3><div class="quick"><button onclick="show('students',document.querySelectorAll('.nav-btn')[1])">+ New Student</button><button onclick="show('results',document.querySelectorAll('.nav-btn')[3])">+ Enter Result</button><button onclick="show('attendance',document.querySelectorAll('.nav-btn')[4])">+ Mark Attendance</button></div></div>
+<div class="card"><h3>Recent Students</h3><div id="recentList"></div></div>
+</div>
+
+<div id="students" class="page hidden">
+<div class="card"><h3>Register Student - New Academic Year</h3>
+<input id="sName" placeholder="Full Name"><input id="sID" placeholder="Student ID e.g. IPAM/2027/001">
+<label style="font-size:13px;font-weight:700">Academic Year</label>
+<select id="sAcadYear"><option>2026/2027</option><option>2027/2028</option><option>2025/2026</option></select>
+<select id="sFaculty"><option>Faculty of Accounting & Finance</option><option>Faculty of Business Administration & Entrepreneurship</option><option>Faculty of Information Systems & Technology</option><option>Faculty of Leadership & Governance</option><option>Faculty of Extra-Mural Studies</option></select>
+<select id="sCourse"><option>BSc Applied Accounting</option><option>BSc Business Administration</option><option>BSc Banking & Finance</option><option>BSc Information Systems & Technology</option><option>BSc Public Sector Management</option><option>BSc Procurement, Logistics & Supply Chain</option><option>BSc Entrepreneurship & Innovation</option><option>Diploma in Business Administration</option></select>
+<select id="sYear"><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option></select>
+<button class="primary" onclick="addStudent()">Register Student →</button></div>
+<div class="card"><h3>All Students</h3><div id="studentList"></div></div>
+</div>
+
+<div id="courses" class="page hidden">
+<div class="card"><h3>Course Registration</h3><input id="cStudent" placeholder="Student ID"><select id="cCourse"><option>ACC 101 - Principles of Accounting</option><option>BUS 102 - Introduction to Business</option><option>IST 201 - Database Systems</option><option>IST 202 - Web Development</option><option>PAD 101 - Public Administration</option><option>ENT 201 - Entrepreneurship</option><option>MGT 301 - Principles of Management</option><option>FIN 201 - Business Finance</option></select><button class="primary" onclick="addCourse()">Register Course</button></div>
+<div class="card"><h3>Registered Courses</h3><div id="courseList"></div></div>
+</div>
+
+<div id="results" class="page hidden">
+<div class="card"><h3>Enter Result - Lecturer</h3><input id="rStudent" placeholder="Student ID"><select id="rCourse"><option>ACC 101 - Principles of Accounting</option><option>BUS 102 - Introduction to Business</option><option>IST 201 - Database Systems</option><option>IST 202 - Web Development</option><option>PAD 101 - Public Administration</option></select><input id="rMark" type="number" placeholder="Mark /100"><button class="primary" onclick="addResult()">Save Result</button></div>
+<div class="card"><h3>🖨️ Print Result Slip</h3><input id="slipID" placeholder="Type Student ID e.g. IPAM/2026/001"><button class="primary" style="background:#D4AF37;color:#000" onclick="showSlip()">View & Print Slip</button></div>
+<div class="card"><h3>Results & Grades</h3><div id="resultList"></div></div>
+</div>
+
+<div id="attendance" class="page hidden">
+<div class="card"><h3>Mark Attendance - Lecturer</h3><input id="aStudent" placeholder="Student ID"><select id="aCourse"><option>ACC 101 - Principles of Accounting</option><option>BUS 102 - Introduction to Business</option><option>IST 201 - Database Systems</option><option>IST 202 - Web Development</option></select><select id="aStatus"><option>Present</option><option>Absent</option><option>Late</option></select><button class="primary" onclick="addAttendance()">Mark Attendance</button></div>
+<div class="card"><h3>Attendance Record</h3><div id="attList"></div></div>
+</div>
+</main>
+</div>
+
+<div id="slipOverlay" class="slip-overlay hidden"><div class="slip" id="slipContent"></div></div>
+<script src="script.js"></script>
+</body>
+</html>
